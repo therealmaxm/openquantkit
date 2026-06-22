@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- (Track upcoming changes here.)
+- Auto-detect comma vs tab delimiters in the trade importer so `.tsv` exports can be loaded directly.
 
 ## [0.1.0] - 2026-06-22
 
