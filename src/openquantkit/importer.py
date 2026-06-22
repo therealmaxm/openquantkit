@@ -42,7 +42,7 @@ def load_trades_csv(path: str | Path) -> list[Trade]:
 
     Raises:
         FileNotFoundError: If the file does not exist.
-        ValueError: If required columns are missing.
+        ValueError: If required columns are missing or any price is non-positive.
     """
     path = Path(path)
     if not path.exists():
@@ -59,14 +59,24 @@ def load_trades_csv(path: str | Path) -> list[Trade]:
         )
 
     trades: list[Trade] = []
-    for _, row in df.iterrows():
+    for idx, row in df.iterrows():
+        entry_price = float(row["entry_price"])
+        exit_price = float(row["exit_price"])
+        if entry_price <= 0:
+            raise ValueError(
+                f"Row {idx}: entry_price must be positive, got {entry_price}."
+            )
+        if exit_price <= 0:
+            raise ValueError(
+                f"Row {idx}: exit_price must be positive, got {exit_price}."
+            )
         stop = _clean(row.get("stop_price"))
         trades.append(
             Trade(
                 symbol=str(row["symbol"]),
                 direction=str(row["direction"]),
-                entry_price=float(row["entry_price"]),
-                exit_price=float(row["exit_price"]),
+                entry_price=entry_price,
+                exit_price=exit_price,
                 size=float(_clean(row.get("size")) or OPTIONAL_DEFAULTS["size"]),
                 stop_price=float(stop) if stop is not None else None,
                 entry_date=_clean(row.get("entry_date")),

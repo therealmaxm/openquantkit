@@ -42,6 +42,34 @@ def test_missing_required_column_raises(tmp_path):
         load_trades_csv(path)
 
 
+def test_negative_entry_price_raises(tmp_path):
+    path = tmp_path / "bad.csv"
+    path.write_text("symbol,direction,entry_price,exit_price\nES,long,-100,5030\n")
+    with pytest.raises(ValueError, match="entry_price"):
+        load_trades_csv(path)
+
+
+def test_zero_entry_price_raises(tmp_path):
+    path = tmp_path / "bad.csv"
+    path.write_text("symbol,direction,entry_price,exit_price\nES,long,0,5030\n")
+    with pytest.raises(ValueError, match="entry_price"):
+        load_trades_csv(path)
+
+
+def test_negative_exit_price_raises(tmp_path):
+    path = tmp_path / "bad.csv"
+    path.write_text("symbol,direction,entry_price,exit_price\nES,long,5000,-50\n")
+    with pytest.raises(ValueError, match="exit_price"):
+        load_trades_csv(path)
+
+
+def test_zero_exit_price_raises(tmp_path):
+    path = tmp_path / "bad.csv"
+    path.write_text("symbol,direction,entry_price,exit_price\nES,long,5000,0\n")
+    with pytest.raises(ValueError, match="exit_price"):
+        load_trades_csv(path)
+
+
 def test_export_roundtrip(tmp_path):
     trades = [
         Trade(symbol="ES", direction="long", entry_price=5000, stop_price=4990, exit_price=5030),
