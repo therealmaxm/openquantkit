@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- (Track upcoming changes here.)
+- `openquantkit analyze --json` for machine-readable performance summaries.
 
 ## [0.1.0] - 2026-06-22
 
