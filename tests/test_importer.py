@@ -30,6 +30,16 @@ def test_load_trades_csv(tmp_path):
     assert aapl.r_multiple is None
 
 
+def test_load_trades_tsv(tmp_path):
+    path = tmp_path / "trades.tsv"
+    path.write_text(CSV_CONTENT.replace(",", "\t"))
+
+    trades = load_trades_csv(path)
+    assert len(trades) == 3
+    assert trades[0].symbol == "ES"
+    assert trades[0].pnl == pytest.approx(30 - 2.5)
+
+
 def test_missing_file_raises(tmp_path):
     with pytest.raises(FileNotFoundError):
         load_trades_csv(tmp_path / "nope.csv")

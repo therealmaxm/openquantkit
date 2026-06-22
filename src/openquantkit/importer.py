@@ -48,7 +48,7 @@ def load_trades_csv(path: str | Path) -> list[Trade]:
     if not path.exists():
         raise FileNotFoundError(f"CSV file not found: {path}")
 
-    df = pd.read_csv(path)
+    df = pd.read_csv(path, sep=None, engine="python")
     df.columns = [c.strip().lower() for c in df.columns]
 
     missing = [c for c in REQUIRED_COLUMNS if c not in df.columns]
