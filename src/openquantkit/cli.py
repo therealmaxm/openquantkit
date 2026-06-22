@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import typer
@@ -40,6 +41,11 @@ def main(
 @app.command()
 def analyze(
     csv_path: Path = typer.Argument(..., help="Path to a trades CSV file."),
+    json_output: bool = typer.Option(
+        False,
+        "--json",
+        help="Print the performance summary as JSON.",
+    ),
 ) -> None:
     """Analyze a CSV of trades and print a performance summary."""
     try:
@@ -53,7 +59,10 @@ def analyze(
         raise typer.Exit(code=1)
 
     result = run_backtest(trades)
-    typer.echo(result)
+    if json_output:
+        typer.echo(json.dumps(result.summary.as_dict()))
+    else:
+        typer.echo(result)
 
 
 @app.command()
