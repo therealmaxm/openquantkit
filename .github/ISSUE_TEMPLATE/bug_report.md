@@ -1,0 +1,34 @@
+---
+name: Bug report
+about: Report something that isn't working as expected
+title: "[Bug]: "
+labels: ["bug"]
+assignees: []
+---
+
+## Describe the bug
+A clear and concise description of what the bug is.
+
+## To reproduce
+Steps to reproduce the behavior:
+1. Command run / function called: `...`
+2. Input CSV or data used (attach a minimal sample if possible)
+3. See error
+
+## Expected behavior
+What you expected to happen.
+
+## Actual behavior
+What actually happened. Paste the full error / traceback in a code block.
+
+```
+<paste traceback here>
+```
+
+## Environment
+- OpenQuantKit version:
+- Python version:
+- OS:
+
+## Additional context
+Anything else that might help us diagnose the issue.

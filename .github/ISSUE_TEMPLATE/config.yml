@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Question / Discussion
+    url: https://github.com/Therealmaxm/openquantkit/issues
+    about: Ask a question or start a discussion about OpenQuantKit.
+  - name: Security report
+    url: https://github.com/Therealmaxm/openquantkit/security/advisories/new
+    about: Please report security vulnerabilities privately (see SECURITY.md).

@@ -1,0 +1,5 @@
+# Runtime dependencies (mirror of pyproject.toml [project.dependencies])
+# For development, prefer: pip install -e ".[dev]"
+pandas>=2.0
+numpy>=1.24
+typer>=0.12
