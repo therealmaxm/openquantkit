@@ -56,9 +56,9 @@ from openquantkit import load_trades_csv, run_backtest
 trades = load_trades_csv("examples/sample_trades.csv")
 result = run_backtest(trades)
 
-print(result.summary)            # formatted report
-print(result.summary.win_rate)   # raw number you can use in code
-print(result.equity_curve)       # cumulative P&L after each trade
+print(result.summary)  # formatted report
+print(result.summary.win_rate)  # raw number you can use in code
+print(result.equity_curve)  # cumulative P&L after each trade
 ```
 
 See [`examples/basic_usage.py`](../examples/basic_usage.py) for a complete script.

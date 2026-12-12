@@ -62,7 +62,9 @@ profit_factor = (sum of winning P&L) ÷ |sum of losing P&L|
 ```
 - `> 1.0` → profitable
 - `= 1.0` → break-even
-- Displayed as `∞` when there are no losing trades.
+- With gains and no losses, `summary.profit_factor` is infinite and displays as `∞`.
+  JSON has no infinity value, so `summary.as_dict()["profit_factor"]` returns
+  `None` (JSON `null`) in this case. A flat trade history still returns `0.0`.
 
 ### Expectancy (in R)
 The average R-multiple per trade — what you can expect to make (in units of

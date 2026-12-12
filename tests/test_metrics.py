@@ -1,3 +1,4 @@
+import json
 import math
 
 import pytest
@@ -40,6 +41,19 @@ def test_profit_factor_infinite_when_no_losses():
     trades = [_trade(None, 100, 110, stop=90), _trade(None, 100, 120, stop=90)]
     s = compute_metrics(trades)
     assert math.isinf(s.profit_factor)
+
+
+@pytest.mark.parametrize(
+    ("exits", "expected"),
+    [([110, 120], None), ([100], 0.0), ([110, 95], 2.0)],
+)
+def test_profit_factor_in_json(exits, expected):
+    summary = compute_metrics([_trade(None, 100, price, stop=90) for price in exits])
+    data = json.loads(json.dumps(summary.as_dict(), allow_nan=False))
+    assert data["profit_factor"] == expected
+    if expected is None:
+        assert math.isinf(summary.profit_factor)
+        assert "∞" in str(summary)
 
 
 def test_empty_raises():

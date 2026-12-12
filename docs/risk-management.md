@@ -35,15 +35,15 @@ Always **round down** so you never exceed your intended risk.
 from openquantkit import position_size, risk_amount
 
 # How many dollars am I risking?
-risk_amount(account_balance=25_000, risk_pct=0.01)   # 250.0
+risk_amount(account_balance=25_000, risk_pct=0.01)  # 250.0
 
 # How many units should I trade?
 position_size(
     account_balance=25_000,
-    risk_pct=0.01,        # 1%
+    risk_pct=0.01,  # 1%
     entry_price=5100,
-    stop_price=5085,      # 15-point stop
-)                          # 16.67  -> trade 16
+    stop_price=5085,  # 15-point stop
+)  # 16.67  -> trade 16
 ```
 
 ## Principles worth remembering

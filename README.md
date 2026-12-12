@@ -107,9 +107,9 @@ from openquantkit import load_trades_csv, compute_metrics
 trades = load_trades_csv("examples/sample_trades.csv")
 summary = compute_metrics(trades)
 
-print(summary.win_rate)       # 0.5833...
+print(summary.win_rate)  # 0.5833...
 print(summary.profit_factor)  # 2.51
-print(summary)                # full formatted report
+print(summary)  # full formatted report
 ```
 
 ## CSV format

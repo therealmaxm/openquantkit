@@ -7,8 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added
-- (Track upcoming changes here.)
+### Fixed
+- `PerformanceSummary.as_dict()` exports an infinite profit factor as `None` (JSON `null`).
 
 ## [0.1.0] - 2026-06-22
 

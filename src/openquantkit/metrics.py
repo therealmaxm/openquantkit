@@ -37,9 +37,12 @@ class PerformanceSummary:
     max_drawdown: float
     max_losing_streak: int
 
-    def as_dict(self) -> dict[str, float | int]:
-        """Return the summary as a plain dictionary."""
-        return self.__dict__.copy()
+    def as_dict(self) -> dict[str, float | int | None]:
+        """Return a copy with an infinite profit factor represented as JSON null."""
+        result = self.__dict__.copy()
+        if math.isinf(self.profit_factor):
+            result["profit_factor"] = None
+        return result
 
     def __str__(self) -> str:
         line = "─" * 38
